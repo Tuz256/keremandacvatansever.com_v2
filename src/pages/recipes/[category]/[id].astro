@@ -6,8 +6,9 @@ import ScrollToTop from "../../../components/ScrollToTopButton.astro";
 import Drawer from "../../../components/Drawer.astro";
 
 export async function getStaticPaths() {
-  const [eggs, pastas, cookies] = await Promise.all([
+  const [eggs, toasts, pastas, cookies] = await Promise.all([
     getCollection("eggs"),
+    getCollection("toasts"),
     getCollection("pastas"),
     getCollection("cookies"),
   ]);
@@ -15,6 +16,11 @@ export async function getStaticPaths() {
   const eggPaths = eggs.map((egg) => ({
     params: { category: "egg", id: egg.id },
     props: { recipe: egg },
+  }));
+
+  const toastPaths = toasts.map((toast) => ({
+    params: { category: "toast", id: toast.id },
+    props: { recipe: toast },
   }));
 
   const pastaPaths = pastas.map((pasta) => ({
@@ -26,7 +32,7 @@ export async function getStaticPaths() {
     params: { category: "cookie", id: cookie.id },
     props: { recipe: cookie },
   }));
-  return [...eggPaths, ...pastaPaths, ...cookiePaths];
+  return [...eggPaths, ...toastPaths, ...pastaPaths, ...cookiePaths];
 }
 
 interface Props {
@@ -68,7 +74,9 @@ const { Content } = await render(recipe);
             <div class="ingredients-wrapper">
               <h2>Malzemeler</h2>
               <ul class="ingredients">
-                {recipe.data.ingredients.map((item: string) => <li>{item}</li>)}
+                {recipe.data.ingredients.map((item: string) => (
+                  <li>{item}</li>
+                ))}
               </ul>
             </div>
           </div>
