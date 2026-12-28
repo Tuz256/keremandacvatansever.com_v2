@@ -2,7 +2,7 @@
 category: "egg"
 title: "Biberli Yumurta"
 description: "Hızlı, basit, doyurucu."
-tags: ["sebzeli", "sıvı-yağ", "az-bulaşık"]
+tags: ["sebzeli", "siviYag", "azBulasik"]
 image: "../../../images/recipes/egg/biberli_yumurta/hero.webp"
 prepTime: "10 Dakika"
 ingredients:

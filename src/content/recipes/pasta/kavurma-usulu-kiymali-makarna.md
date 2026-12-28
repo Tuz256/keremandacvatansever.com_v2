@@ -2,7 +2,7 @@
 category: "pasta"
 title: "Kavurma Usulü Kıymalı Makarna"
 description: "Sıfır bulaşıkla, şip-şak kıymalı, kavurma makarna."
-tags: ["kıymalı", "sıvı-yağ", "katı-yağ", "az-bulaşık"]
+tags: ["kiymali", "siviYag", "katiYag", "azBulasik"]
 image: "../../../images/recipes/pasta/kavurma_usulu_kiymali_makarna/hero.webp"
 prepTime: "20 Dakika"
 ingredients:

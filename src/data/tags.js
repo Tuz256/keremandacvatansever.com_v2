@@ -4,9 +4,10 @@ export const TAGS = {
   tatli: "tatlı",
   kitir: "kıtır-kıtır",
   nisastali: "nişastalı",
+  sebzeli: "sebzeli",
   kiymali: "kıymalı",
-  siviyag: "sıvı-yağ",
-  katiyag: "katı-yağ",
+  siviYag: "sıvı-yağ",
+  katiYag: "katı-yağ",
 
   azBulasik: "az-bulaşık",
   kisaSurede: "kısa-sürede",

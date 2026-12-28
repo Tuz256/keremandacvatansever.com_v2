@@ -2,7 +2,7 @@
 category: "cookie"
 title: "Kıtır Kurabiye"
 description: "Az malzemeyle, nişastalı kıtır kıtır kurabiye"
-tags: ["tatlı", "kıtır", "nişastalı", "sıvı-yağ"]
+tags: ["tatli", "kitir", "nisastali", "siviYag"]
 image: "../../../images/recipes/cookie/kitir_kurabiye/hero.webp"
 prepTime: "15 Dakika"
 ingredients:

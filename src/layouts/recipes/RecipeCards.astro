@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Card from "../../components/Card.astro";
+import { TAGS } from "../../data/tags.js";
 
 const [recipes] = await Promise.all([getCollection("recipes")]);
 
@@ -31,18 +32,24 @@ const Sections = [
           </div>
 
           <div class="grid">
-            {items.map((item, index) => (
-              <Card
-                forceTwoColumn={false}
-                title={item.data.title}
-                description={item.data.description}
-                tags={item.data.tags}
-                color={item.data.color}
-                image={item.data.image}
-                link={`/recipes/${item.id}`}
-                delay={index * 0.1}
-              />
-            ))}
+            {items.map((item, index) => {
+              const resolvedTags = item.data.tags.map(
+                (key) => TAGS[key] ?? key,
+              );
+
+              return (
+                <Card
+                  forceTwoColumn={false}
+                  title={item.data.title}
+                  description={item.data.description}
+                  tags={resolvedTags}
+                  color={item.data.color}
+                  image={item.data.image}
+                  link={`/recipes/${item.id}`}
+                  delay={index * 0.1}
+                />
+              );
+            })}
           </div>
         </>
       );

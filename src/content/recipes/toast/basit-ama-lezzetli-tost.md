@@ -2,7 +2,7 @@
 category: "toast"
 title: "Basit ama Lezzetli Tost"
 description: "Detaylı anlatımıyla, basit ama leziz tost."
-tags: ["kısa-sürede", "katı-yağ", "kısa-sürede"]
+tags: ["kisaSurede", "katiYag", "azBulasik"]
 image: "../../../images/recipes/toast/basit_ama_lezzetli_tost/hero.webp"
 prepTime: "10 Dakika"
 ingredients:
