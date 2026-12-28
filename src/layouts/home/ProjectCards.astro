@@ -7,20 +7,18 @@ import Card from "../../components/Card.astro";
   <div class="projects-container">
     <h2 class="title">Projelerim</h2>
     <div class="grid">
-      {
-        PROJECTS.map((item, index) => (
-          <Card
-            forceTwoColumn={true}
-            title={item.title}
-            description={item.description}
-            tags={item.tags}
-            color={item.color}
-            emoji={item.emoji}
-            link={item.link}
-            delay={index * 0.1}
-          />
-        ))
-      }
+      {PROJECTS.map((item, index) => (
+        <Card
+          forceTwoColumn={true}
+          title={item.title}
+          description={item.description}
+          tags={item.tags}
+          color={item.color}
+          emoji={item.emoji}
+          link={item.link}
+          delay={index * 0.1}
+        />
+      ))}
     </div>
   </div>
 </section>

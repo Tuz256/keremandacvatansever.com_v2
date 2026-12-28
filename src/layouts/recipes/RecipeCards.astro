@@ -1,94 +1,52 @@
 ---
 import { getCollection } from "astro:content";
 import Card from "../../components/Card.astro";
-const allEggs = await getCollection("eggs");
-const allToasts = await getCollection("toasts");
-const allPastas = await getCollection("pastas");
-const allCookies = await getCollection("cookies");
+
+const [recipes] = await Promise.all([getCollection("recipes")]);
+
+const allRecipes = [...recipes];
+
+const Sections = [
+  { key: "egg", title: "Kahvaltılık", emoji: "🍳" },
+  { key: "toast", title: "Tost", emoji: "🥪" },
+  { key: "pasta", title: "Makarna", emoji: "🍜" },
+  { key: "cookie", title: "Kurabiye", emoji: "🍪" },
+];
 ---
 
 <section id="Recipes">
   <div class="recipes-container">
-    <!-- <div class="category"> -->
-    <div class="title-container">
-      <div class="title-emoji-wrapper">🍳🥪</div>
-      <h2 class="title">Kahvaltılık</h2>
-    </div>
+    {Sections.map((section) => {
+      const items = allRecipes.filter(
+        (item) => item.data.category?.trim().toLowerCase() === section.key,
+      );
 
-    <div class="grid">
-      {allEggs.map((egg, index) => (
-        <Card
-          forceTwoColumn={false}
-          title={egg.data.title}
-          description={egg.data.description}
-          tags={egg.data.tags}
-          color={egg.data.color}
-          image={egg.data.image}
-          link={`/recipes/egg/${egg.id}`}
-          delay={index * 0.1}
-        />
-      ))}
-    </div>
+      if (items.length === 0) return null;
 
-    <div class="title-container">
-      <div class="title-emoji-wrapper">🍳🥪</div>
-      <h2 class="title">Tost</h2>
-    </div>
+      return (
+        <>
+          <div class="title-container">
+            <div class="title-emoji-wrapper">{section.emoji}</div>
+            <h2 class="title">{section.title}</h2>
+          </div>
 
-    <div class="grid">
-      {allToasts.map((toast, index) => (
-        <Card
-          forceTwoColumn={false}
-          title={toast.data.title}
-          description={toast.data.description}
-          tags={toast.data.tags}
-          color={toast.data.color}
-          image={toast.data.image}
-          link={`/recipes/toast/${toast.id}`}
-          delay={index * 0.1}
-        />
-      ))}
-    </div>
-
-    <div class="title-container">
-      <div class="title-emoji-wrapper">🍜</div>
-      <h2 class="title">Makarna</h2>
-    </div>
-
-    <div class="grid">
-      {allPastas.map((pasta, index) => (
-        <Card
-          forceTwoColumn={false}
-          title={pasta.data.title}
-          description={pasta.data.description}
-          tags={pasta.data.tags}
-          color={pasta.data.color}
-          image={pasta.data.image}
-          link={`/recipes/pasta/${pasta.id}`}
-          delay={index * 0.1}
-        />
-      ))}
-    </div>
-
-    <div class="title-container">
-      <div class="title-emoji-wrapper">🍪</div>
-      <h2 class="title">Kurabiye</h2>
-    </div>
-
-    <div class="grid">
-      {allCookies.map((cookie, index) => (
-        <Card
-          forceTwoColumn={false}
-          title={cookie.data.title}
-          description={cookie.data.description}
-          tags={cookie.data.tags}
-          color={cookie.data.color}
-          image={cookie.data.image}
-          link={`/recipes/cookie/${cookie.id}`}
-          delay={index * 0.1}
-        />
-      ))}
-    </div>
+          <div class="grid">
+            {items.map((item, index) => (
+              <Card
+                forceTwoColumn={false}
+                title={item.data.title}
+                description={item.data.description}
+                tags={item.data.tags}
+                color={item.data.color}
+                image={item.data.image}
+                link={`/recipes/${item.id}`}
+                delay={index * 0.1}
+              />
+            ))}
+          </div>
+        </>
+      );
+    })}
   </div>
 </section>
 

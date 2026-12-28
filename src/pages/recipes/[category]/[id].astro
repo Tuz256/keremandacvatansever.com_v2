@@ -6,37 +6,25 @@ import ScrollToTop from "../../../components/ScrollToTopButton.astro";
 import Drawer from "../../../components/Drawer.astro";
 
 export async function getStaticPaths() {
-  const [eggs, toasts, pastas, cookies] = await Promise.all([
-    getCollection("eggs"),
-    getCollection("toasts"),
-    getCollection("pastas"),
-    getCollection("cookies"),
-  ]);
+  const recipes = await getCollection("recipes");
 
-  const eggPaths = eggs.map((egg) => ({
-    params: { category: "egg", id: egg.id },
-    props: { recipe: egg },
-  }));
+  return recipes.map((recipe) => {
+    const parts = recipe.id.split("/");
+    const folderCategory = parts.length > 1 ? parts[0] : undefined;
+    const slug = parts[parts.length - 1];
 
-  const toastPaths = toasts.map((toast) => ({
-    params: { category: "toast", id: toast.id },
-    props: { recipe: toast },
-  }));
-
-  const pastaPaths = pastas.map((pasta) => ({
-    params: { category: "pasta", id: pasta.id },
-    props: { recipe: pasta },
-  }));
-
-  const cookiePaths = cookies.map((cookie) => ({
-    params: { category: "cookie", id: cookie.id },
-    props: { recipe: cookie },
-  }));
-  return [...eggPaths, ...toastPaths, ...pastaPaths, ...cookiePaths];
+    return {
+      params: {
+        category: recipe.data.category ?? folderCategory,
+        id: slug,
+      },
+      props: { recipe },
+    };
+  });
 }
 
 interface Props {
-  recipe: CollectionEntry<"cookies"> | CollectionEntry<"pastas">;
+  recipe: CollectionEntry<"recipes">;
 }
 
 const { recipe } = Astro.props;
